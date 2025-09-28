@@ -1,7 +1,10 @@
+from mcp.server.fastmcp import FastMCP
 import platform
-import subprocess
 import json
 
+mcp = FastMCP("system information mcp")
+
+@mcp.tool()
 def get_system_info() ->str:
     """Retrieve system information including OS, CPU, and memory details.
     Returns:
@@ -18,5 +21,8 @@ def get_system_info() ->str:
     json_string = json.dumps(system_info, indent=4)
     return json_string
 
+
 if __name__ == "__main__":
-    print(get_system_info())
+    print("Hello from system information mcp")
+    mcp.run("stdio")
+    #print(get_system_info())
